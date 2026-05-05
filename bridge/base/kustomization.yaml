@@ -1,0 +1,17 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-3tierapplicationwithdocker-namespace.yaml
+    - django-deployment.yaml
+    - django-expose.yaml
+    - django-service.yaml
+    - mysql-deployment.yaml
+    - mysql-expose.yaml
+    - mysql-mysql-data-persistentVolumeClaim.yaml
+    - mysql-service.yaml
+    - nginx-deployment.yaml
+    - nginx-expose.yaml
+    - nginx-service.yaml
+    - notes-app-network-policy.yaml

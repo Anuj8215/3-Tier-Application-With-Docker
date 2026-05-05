@@ -1,0 +1,44 @@
+#! django-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: django
+    namespace: 3tierapplicationwithdocker
+    labels:
+        com.docker.compose.project: 3tierapplicationwithdocker
+        com.docker.compose.service: django
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: 3tierapplicationwithdocker
+            com.docker.compose.service: django
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: 3tierapplicationwithdocker
+                com.docker.compose.service: django
+                com.docker.compose.network.notes-app: "true"
+        spec:
+            restartPolicy: Always
+            containers:
+                - name: django
+                  image: 3tierapplicationwithdocker-django
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DB_HOST
+                      value: "localhost"
+                    - name: DB_NAME
+                      value: "mydb"
+                    - name: DB_PASSWORD
+                      value: "mypassword"
+                    - name: DB_PORT
+                      value: "5432"
+                    - name: DB_USER
+                      value: "myuser"
+                  ports:
+                    - name: django-8000
+                      containerPort: 8000

@@ -1,0 +1,21 @@
+#! mysql-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: mysql-published
+    namespace: 3tierapplicationwithdocker
+    labels:
+        com.docker.compose.project: 3tierapplicationwithdocker
+        com.docker.compose.service: mysql
+spec:
+    selector:
+        com.docker.compose.project: 3tierapplicationwithdocker
+        com.docker.compose.service: mysql
+    ports:
+        - name: mysql-3306
+          port: 3306
+          protocol: TCP
+          targetPort: mysql-3306
+
+# check if there is at least one published port

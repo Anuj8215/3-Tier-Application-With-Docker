@@ -1,0 +1,18 @@
+#! notes-app-network-policy.yaml
+# Generated code, do not edit
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+    name: notes-app-network-policy
+    namespace: 3tierapplicationwithdocker
+spec:
+    podSelector:
+        matchLabels:
+            com.docker.compose.network.notes-app: "true"
+    policyTypes:
+        - Ingress
+    ingress:
+        - from:
+            - podSelector:
+                matchLabels:
+                    com.docker.compose.network.notes-app: "true"
